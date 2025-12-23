@@ -34,6 +34,7 @@ func (s *Server) setupHandlers() {
 	fileGroup.POST("", s.uploadFile)
 	fileGroup.GET("", s.downloadFile)
 	fileGroup.POST("/share", s.shareFile)
+	fileGroup.POST("/revoke", s.revokeAccess)
 }
 
 type ErrorResp struct {
@@ -75,7 +76,7 @@ type RevokeAccessRequest struct {
 	Perm   []Permission `json:"perm"`
 }
 
-func (s *Server) RevokeAccess(c echo.Context) error {
+func (s *Server) revokeAccess(c echo.Context) error {
 	var req RevokeAccessRequest
 	err := c.Bind(&req)
 	if err != nil {
